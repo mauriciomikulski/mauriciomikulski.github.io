@@ -1,0 +1,397 @@
+:root {
+  color-scheme: dark;
+  --background: #111916;
+  --surface: #17221d;
+  --surface-raised: #1b2a22;
+  --text: #f0f4eb;
+  --muted: #b5c5b9;
+  --line: #35483c;
+  --accent: #c4f68a;
+  --ink: #15220f;
+  --width: 71rem;
+  font: 100%/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  scroll-padding-top: 2rem;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--background);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: .22em;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+h1, h2, h3, p, dl, dd {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  line-height: 1.07;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2rem, 4.2vw, 3.65rem);
+  letter-spacing: -.055em;
+}
+
+h3 {
+  font-size: clamp(1.4rem, 2.5vw, 1.87rem);
+  letter-spacing: -.035em;
+}
+
+.container {
+  width: min(100% - 3rem, var(--width));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  inset: .75rem auto auto .75rem;
+  transform: translateY(-160%);
+  padding: .65rem 1rem;
+  color: var(--ink);
+  background: var(--accent);
+}
+
+.skip-link:focus {
+  color: var(--ink);
+  transform: none;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner,
+.brand,
+nav,
+.actions,
+.contact-inner,
+.site-footer {
+  display: flex;
+  align-items: center;
+}
+
+.header-inner,
+.contact-inner,
+.site-footer {
+  justify-content: space-between;
+}
+
+.header-inner {
+  min-height: 4.75rem;
+  gap: 1.25rem;
+}
+
+.brand,
+nav a {
+  text-decoration: none;
+  font-weight: 650;
+}
+
+.brand {
+  gap: .75rem;
+}
+
+.monogram {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: -.06em;
+}
+
+nav {
+  gap: clamp(.9rem, 3vw, 2.4rem);
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.nav-contact {
+  color: var(--accent);
+}
+
+.hero {
+  background: radial-gradient(ellipse at 75% 50%, #203328 0%, var(--background) 67%);
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, .85fr);
+  align-items: center;
+  gap: clamp(2rem, 7vw, 7rem);
+  padding-block: clamp(4rem, 8vw, 7rem);
+}
+
+.eyebrow {
+  display: flex;
+  gap: .6rem;
+  align-items: center;
+  color: var(--accent);
+  font: 650 .78rem/1.45 ui-monospace, "Cascadia Code", Consolas, monospace;
+  letter-spacing: .085em;
+  text-transform: uppercase;
+}
+
+.signal {
+  width: .55rem;
+  height: .55rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+h1 {
+  margin-top: .9rem;
+  font-size: clamp(3.4rem, 10vw, 8rem);
+  font-weight: 760;
+  letter-spacing: -.09em;
+  line-height: .92;
+}
+
+.period {
+  color: var(--accent);
+}
+
+.intro {
+  max-width: 39rem;
+  margin-top: 1.55rem;
+  color: var(--muted);
+  font-size: clamp(1.08rem, 1.85vw, 1.3rem);
+}
+
+.intro strong {
+  color: var(--text);
+}
+
+.actions {
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-top: 1.6rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.9rem;
+  padding: .55rem .95rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.primary {
+  color: var(--ink);
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.primary:hover {
+  color: var(--ink);
+  background: #ddffb6;
+}
+
+.secondary:hover {
+  border-color: var(--accent);
+}
+
+.portrait-frame {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: min(100%, 23rem);
+  aspect-ratio: 1;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(circle, #c4f68a38 1px, transparent 1.5px) 0 0 / 17px 17px,
+    linear-gradient(145deg, #273c2f, #15231b);
+}
+
+.portrait-frame img {
+  display: block;
+  width: min(83%, 16rem);
+  height: auto;
+  border: 1px solid #c4f68a66;
+  border-radius: 1rem;
+  background: #263a2d;
+  box-shadow: 0 12px 28px #0c130fc0;
+}
+
+.work {
+  padding-block: clamp(3.6rem, 7vw, 6.25rem);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.section-head {
+  margin-bottom: 2rem;
+}
+
+.section-head p,
+.about p,
+.contact p {
+  max-width: 44rem;
+  margin-top: .75rem;
+  color: var(--muted);
+}
+
+.cards,
+.about-inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.25rem, 3vw, 2.05rem);
+  border: 1px solid var(--line);
+  border-radius: .9rem;
+  background: var(--surface-raised);
+}
+
+.card h3 {
+  margin-block: .55rem .75rem;
+}
+
+.card p:not(.eyebrow) {
+  margin-bottom: 1rem;
+  color: var(--muted);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: .25rem .55rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  color: var(--muted);
+  font: .78rem/1.3 ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+.project-link {
+  margin-top: 1.1rem;
+  color: var(--accent);
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.about {
+  padding-block: clamp(3.6rem, 7vw, 6.25rem);
+  border-top: 1px solid var(--line);
+}
+
+.about-inner {
+  gap: clamp(2rem, 7vw, 6rem);
+}
+
+.about p {
+  max-width: 32rem;
+}
+
+.stack {
+  margin-top: 1rem;
+}
+
+.stack div {
+  padding-block: .7rem;
+  border-top: 1px solid var(--line);
+}
+
+.stack dt {
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.stack dd {
+  color: var(--muted);
+}
+
+.contact {
+  padding-block: clamp(2.75rem, 6vw, 5rem);
+  border-block: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.contact-inner {
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.contact .actions {
+  margin-top: 0;
+}
+
+.site-footer {
+  gap: 1rem;
+  padding-block: 1.35rem;
+  color: var(--muted);
+  font-size: .84rem;
+}
+
+@media (max-width: 46rem) {
+  .container {
+    width: min(100% - 2rem, var(--width));
+  }
+
+  .hero-inner,
+  .cards,
+  .about-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .portrait-frame {
+    justify-self: start;
+    width: min(64vw, 15rem);
+  }
+}
+
+@media (max-width: 32rem) {
+  .header-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .7rem;
+    padding-block: .75rem;
+  }
+
+  nav {
+    gap: 1.35rem;
+  }
+}
